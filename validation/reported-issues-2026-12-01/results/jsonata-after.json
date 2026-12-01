@@ -1,0 +1,96 @@
+[
+  {
+    "expression": "payload[0].w1",
+    "expected": "This",
+    "actual": "This",
+    "errors": [],
+    "pass": true
+  },
+  {
+    "expression": "$$.payload ~> |$| {\"a\":\"a\"} |",
+    "expected": [
+      {
+        "w1": "This",
+        "w2": "is",
+        "w3": "Big!",
+        "a": "a"
+      },
+      {
+        "w1": "Big",
+        "w2": "as",
+        "w3": "this?",
+        "a": "a"
+      }
+    ],
+    "actual": [
+      {
+        "w1": "This",
+        "w2": "is",
+        "w3": "Big!",
+        "a": "a"
+      },
+      {
+        "w1": "Big",
+        "w2": "as",
+        "w3": "this?",
+        "a": "a"
+      }
+    ],
+    "errors": [],
+    "pass": true
+  },
+  {
+    "expression": "$clone(payload)",
+    "expected": [
+      {
+        "w1": "This",
+        "w2": "is",
+        "w3": "Big!"
+      },
+      {
+        "w1": "Big",
+        "w2": "as",
+        "w3": "this?"
+      }
+    ],
+    "actual": [
+      {
+        "w1": "This",
+        "w2": "is",
+        "w3": "Big!"
+      },
+      {
+        "w1": "Big",
+        "w2": "as",
+        "w3": "this?"
+      }
+    ],
+    "errors": [],
+    "pass": true
+  },
+  {
+    "expression": "$$.payload ~> |$| {}, \"w3\" |",
+    "expected": [
+      {
+        "w1": "This",
+        "w2": "is"
+      },
+      {
+        "w1": "Big",
+        "w2": "as"
+      }
+    ],
+    "actual": [
+      {
+        "w1": "This",
+        "w2": "is"
+      },
+      {
+        "w1": "Big",
+        "w2": "as"
+      }
+    ],
+    "errors": [],
+    "pass": true
+  }
+]

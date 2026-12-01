@@ -1,0 +1,41 @@
+[
+  {
+    "name": "inherited",
+    "selected": "_ADD_",
+    "expected": "brokerA",
+    "saved": [
+      {
+        "name": "BROKER",
+        "value": "",
+        "type": "conf-type"
+      }
+    ],
+    "pass": false
+  },
+  {
+    "name": "override",
+    "selected": "brokerB",
+    "expected": "brokerB",
+    "saved": [
+      {
+        "name": "BROKER",
+        "value": "brokerB",
+        "type": "conf-type"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "name": "explicit none",
+    "selected": "_ADD_",
+    "expected": "_ADD_",
+    "saved": [
+      {
+        "name": "BROKER",
+        "value": "",
+        "type": "conf-type"
+      }
+    ],
+    "pass": true
+  }
+]

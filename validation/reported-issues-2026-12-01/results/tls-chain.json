@@ -1,0 +1,10 @@
+{
+  "leafOnly": {
+    "code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+  },
+  "fullChain": {
+    "status": 200
+  },
+  "certificateVerification": "enabled; client trusts root only",
+  "application": "Node-RED /settings over loopback HTTPS"
+}

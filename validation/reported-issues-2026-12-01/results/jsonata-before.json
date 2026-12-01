@@ -1,0 +1,65 @@
+[
+  {
+    "expression": "payload[0].w1",
+    "expected": "This",
+    "actual": "This",
+    "errors": [],
+    "pass": true
+  },
+  {
+    "expression": "$$.payload ~> |$| {\"a\":\"a\"} |",
+    "expected": [
+      {
+        "w1": "This",
+        "w2": "is",
+        "w3": "Big!",
+        "a": "a"
+      },
+      {
+        "w1": "Big",
+        "w2": "as",
+        "w3": "this?",
+        "a": "a"
+      }
+    ],
+    "actual": "This",
+    "errors": [
+      "Cannot set properties of null (setting 'a')"
+    ],
+    "pass": false
+  },
+  {
+    "expression": "$clone(payload)",
+    "expected": [
+      {
+        "w1": "This",
+        "w2": "is",
+        "w3": "Big!"
+      },
+      {
+        "w1": "Big",
+        "w2": "as",
+        "w3": "this?"
+      }
+    ],
+    "actual": "Cannot test $clone function",
+    "errors": [],
+    "pass": false
+  },
+  {
+    "expression": "$$.payload ~> |$| {}, \"w3\" |",
+    "expected": [
+      {
+        "w1": "This",
+        "w2": "is"
+      },
+      {
+        "w1": "Big",
+        "w2": "as"
+      }
+    ],
+    "actual": "Cannot test $clone function",
+    "errors": [],
+    "pass": false
+  }
+]

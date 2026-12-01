@@ -1,0 +1,39 @@
+{
+  "broker": "Mosquitto 2.0.22, allow_duplicate_messages=true",
+  "protocol": "MQTT 3.1.1",
+  "results": [
+    {
+      "mode": "single",
+      "counts": {
+        "wild": 1,
+        "exact": 0
+      },
+      "expected": {
+        "wild": 1,
+        "exact": 0
+      }
+    },
+    {
+      "mode": "shared",
+      "counts": {
+        "wild": 2,
+        "exact": 2
+      },
+      "expected": {
+        "wild": 2,
+        "exact": 2
+      }
+    },
+    {
+      "mode": "separate",
+      "counts": {
+        "wild": 1,
+        "exact": 1
+      },
+      "expected": {
+        "wild": 1,
+        "exact": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "paletteVisible": true,
+    "searchVisible": false,
+    "filter": "\"node-red-node-random\"",
+    "installVisible": true,
+    "state": "node",
+    "pass": true
+  },
+  {
+    "paletteVisible": true,
+    "searchVisible": false,
+    "filter": "\"node-red-node-random\"",
+    "installVisible": true,
+    "state": "settings",
+    "pass": true
+  },
+  {
+    "paletteVisible": true,
+    "searchVisible": false,
+    "filter": "\"node-red-node-random\"",
+    "installVisible": true,
+    "state": "search",
+    "pass": true
+  },
+  {
+    "paletteVisible": true,
+    "searchVisible": false,
+    "filter": "\"node-red-node-random\"",
+    "installVisible": true,
+    "state": "palette",
+    "pass": true
+  },
+  {
+    "paletteVisible": true,
+    "searchVisible": false,
+    "filter": "\"node-red-node-random\"",
+    "installVisible": true,
+    "state": "opening",
+    "pass": true
+  }
+]
