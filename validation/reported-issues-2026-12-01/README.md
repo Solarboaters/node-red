@@ -39,7 +39,7 @@ Four new regression cases are included directly in the credentials PR. Run from 
 node node_modules/mocha/bin/mocha.js test/unit/@node-red/runtime/lib/nodes/credentials_spec.js
 ```
 
-The original code fails three new cases; the unchanged-password control passes. The fixed credentials suite passes all 27 tests. The full available suite passed 3,186 tests with 58 pending and three environment failures (Git askpass could not write sockets under the host runtime directory). Those three passed when rerun using a writable temporary `XDG_RUNTIME_DIR`. Build, dependency verification and lint passed. UI changes were also built/linted and tested individually.
+The original code fails three new cases; the unchanged-password control passes. The fixed credentials suite passes all 27 tests. The final `npm test` command (build, dependency verification, lint and coverage) passes: **3,189 passing, 58 pending**, exit 0. Writable temporary npm cache and `XDG_RUNTIME_DIR` locations avoid host test setup restrictions. UI changes were also built/linted and tested individually.
 
 ## Overlapping MQTT subscriptions: #5962
 
