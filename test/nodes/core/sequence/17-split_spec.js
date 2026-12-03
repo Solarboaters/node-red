@@ -684,41 +684,45 @@ describe('JOIN node', function() {
         });
     });
 
-    it('should release overwritten object message callbacks', function(done) {
-        var completeNode = require("nr-test-utils").require("@node-red/nodes/core/common/24-complete.js");
-        var flow = [{id:"n1", type:"join", wires:[["n2"]], count:2, build:"object", mode:"custom"},
-                    {id:"n2", type:"helper"},
-                    {id:"n3", type:"complete", scope:["n1"], uncaught:false, wires:[["n4"]]},
-                    {id:"n4", type:"helper"}];
-        helper.load([joinNode, completeNode], flow, function() {
-            var n1 = helper.getNode("n1");
-            var n2 = helper.getNode("n2");
-            var n4 = helper.getNode("n4");
-            var completedPayloads = [];
-            n4.on("input", function(msg) {
-                completedPayloads.push(msg.payload);
-                if (completedPayloads.length === 1) {
-                    completedPayloads.should.deepEqual([1]);
-                    setImmediate(function() {
-                        n1.receive({payload:3, topic:"rare"});
-                    });
-                }
-            });
-            n2.on("input", function(msg) {
-                try {
-                    msg.payload.should.deepEqual({frequent:2, rare:3});
-                }
-                catch(e) { done(e); }
-                setImmediate(function() {
-                    try {
-                        completedPayloads.should.deepEqual([1, 2, 3]);
-                        done();
+    [["frequent", "frequent"], [1, "1"], ["1", 1]].forEach(function(keys) {
+        it('should release overwritten object message callbacks for '+JSON.stringify(keys), function(done) {
+            var completeNode = require("nr-test-utils").require("@node-red/nodes/core/common/24-complete.js");
+            var flow = [{id:"n1", type:"join", wires:[["n2"]], count:2, build:"object", mode:"custom"},
+                        {id:"n2", type:"helper"},
+                        {id:"n3", type:"complete", scope:["n1"], uncaught:false, wires:[["n4"]]},
+                        {id:"n4", type:"helper"}];
+            helper.load([joinNode, completeNode], flow, function() {
+                var n1 = helper.getNode("n1");
+                var n2 = helper.getNode("n2");
+                var n4 = helper.getNode("n4");
+                var completedPayloads = [];
+                n4.on("input", function(msg) {
+                    completedPayloads.push(msg.payload);
+                    if (completedPayloads.length === 1) {
+                        completedPayloads.should.deepEqual([1]);
+                        setImmediate(function() {
+                            n1.receive({payload:3, topic:"rare"});
+                        });
                     }
-                    catch(e) { done(e); }
                 });
+                n2.on("input", function(msg) {
+                    try {
+                        var expected = {rare:3};
+                        expected[keys[1]] = 2;
+                        msg.payload.should.deepEqual(expected);
+                    }
+                    catch(e) { return done(e); }
+                    setImmediate(function() {
+                        try {
+                            completedPayloads.should.deepEqual([1, 2, 3]);
+                            done();
+                        }
+                        catch(e) { return done(e); }
+                    });
+                });
+                n1.receive({payload:1, topic:keys[0]});
+                n1.receive({payload:2, topic:keys[1]});
             });
-            n1.receive({payload:1, topic:"frequent"});
-            n1.receive({payload:2, topic:"frequent"});
         });
     });
 
